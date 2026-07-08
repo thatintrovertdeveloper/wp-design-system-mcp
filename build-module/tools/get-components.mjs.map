@@ -1,0 +1,7 @@
+{
+  "version": 3,
+  "sources": ["../../src/tools/get-components.ts"],
+  "sourcesContent": ["import type { McpServer } from '@modelcontextprotocol/server';\nimport { getComponents } from '../data';\nimport { formatComponents } from '../format';\n\n/**\n * Register the get_components tool.\n *\n * @param server - The MCP server instance.\n */\nexport function register( server: McpServer ): void {\n\tserver.registerTool(\n\t\t'get_components',\n\t\t{\n\t\t\ttitle: 'Get Components',\n\t\t\tdescription:\n\t\t\t\t'Get a list of all available WordPress Design System components with their package names and descriptions.',\n\t\t\tannotations: {\n\t\t\t\treadOnlyHint: true,\n\t\t\t},\n\t\t},\n\t\tasync () => {\n\t\t\tconst components = await getComponents();\n\t\t\treturn {\n\t\t\t\tcontent: [\n\t\t\t\t\t{\n\t\t\t\t\t\ttype: 'text',\n\t\t\t\t\t\ttext: formatComponents( components ),\n\t\t\t\t\t},\n\t\t\t\t],\n\t\t\t};\n\t\t}\n\t);\n}\n"],
+  "mappings": ";AACA,SAAS,qBAAqB;AAC9B,SAAS,wBAAwB;AAO1B,SAAS,SAAU,QAA0B;AACnD,SAAO;AAAA,IACN;AAAA,IACA;AAAA,MACC,OAAO;AAAA,MACP,aACC;AAAA,MACD,aAAa;AAAA,QACZ,cAAc;AAAA,MACf;AAAA,IACD;AAAA,IACA,YAAY;AACX,YAAM,aAAa,MAAM,cAAc;AACvC,aAAO;AAAA,QACN,SAAS;AAAA,UACR;AAAA,YACC,MAAM;AAAA,YACN,MAAM,iBAAkB,UAAW;AAAA,UACpC;AAAA,QACD;AAAA,MACD;AAAA,IACD;AAAA,EACD;AACD;",
+  "names": []
+}

@@ -1,0 +1,7 @@
+{
+  "version": 3,
+  "sources": ["../../src/tools/index.ts"],
+  "sourcesContent": ["import type { McpServer } from '@modelcontextprotocol/server';\nimport { register as getComponents } from './get-components';\nimport { register as getComponentDetails } from './get-component-details';\nimport { register as getDesignTokens } from './get-design-tokens';\n\n/**\n * Register all MCP tools on the server.\n *\n * @param server - The MCP server instance.\n */\nexport function registerTools( server: McpServer ): void {\n\tgetComponents( server );\n\tgetComponentDetails( server );\n\tgetDesignTokens( server );\n}\n"],
+  "mappings": ";AACA,SAAS,YAAY,qBAAqB;AAC1C,SAAS,YAAY,2BAA2B;AAChD,SAAS,YAAY,uBAAuB;AAOrC,SAAS,cAAe,QAA0B;AACxD,gBAAe,MAAO;AACtB,sBAAqB,MAAO;AAC5B,kBAAiB,MAAO;AACzB;",
+  "names": []
+}
