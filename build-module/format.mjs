@@ -53,8 +53,16 @@ function formatComponentDetail(detail) {
   }
   return lines.join("\n");
 }
+function formatComponentsJson(components) {
+  return JSON.stringify({ components }, null, 2);
+}
+function formatComponentDetailJson(detail) {
+  return JSON.stringify(detail, null, 2);
+}
 export {
   formatComponentDetail,
-  formatComponents
+  formatComponentDetailJson,
+  formatComponents,
+  formatComponentsJson
 };
 //# sourceMappingURL=format.mjs.map

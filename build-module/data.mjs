@@ -6,6 +6,7 @@ import {
 } from "./parse-components.mjs";
 var COMPONENTS_MANIFEST_URL = process.env.COMPONENTS_MANIFEST_URL || "https://wordpress.github.io/gutenberg/manifests/components.json";
 var DESIGN_TOKENS_URL = process.env.DESIGN_TOKENS_URL || "https://raw.githubusercontent.com/WordPress/gutenberg/refs/heads/trunk/packages/theme/docs/tokens.md";
+var CHARACTER_LIMIT = 25000;
 var cachedComponents = null;
 var cachedTokens = null;
 function resetCache() {
@@ -53,6 +54,7 @@ async function getDesignTokens() {
   return { content: cachedTokens };
 }
 export {
+  CHARACTER_LIMIT,
   getComponentDetail,
   getComponents,
   getDesignTokens,
